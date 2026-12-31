@@ -2,6 +2,8 @@
 
 Wardthread suites run from `thread-ward/`. Each suite has its own pass or fail result. CI also lints the workflow files with zizmor.
 
+The zizmor job and the CI summary job call the shared composite actions in [thread-architecture](https://github.com/joeldwaugh/thread-architecture), pinned to a full commit SHA. The job names stay `zizmor` and `CI summary`.
+
 | Suite | What it proves | Artifact |
 |---|---|---|
 | zizmor | GitHub Actions workflows pass offline zizmor audits | `zizmor-results` |

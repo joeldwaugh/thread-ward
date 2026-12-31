@@ -208,6 +208,22 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(summary["closed"], 0)
         self.assertEqual(summary["reopened"], 0)
 
+    def test_close_reason_reports_medium_finding_still_present(self):
+        rows = load_findings()
+        fp = "semgrep oss|python.lang.security.use-defused-xml-parse.use-defused-xml-parse|.github/scripts/write-summary.py|40"
+        self.assertEqual(
+            sync.close_reason(fp, rows),
+            "the repository gate does not rate this finding high or critical",
+        )
+
+    def test_close_reason_reports_missing_path(self):
+        reason = sync.close_reason("bandit|B103|thread-ward/src/thread_ward/does-not-exist.py|10", [])
+        self.assertEqual(reason, "the path no longer exists: thread-ward/src/thread_ward/does-not-exist.py")
+
+    def test_close_reason_reports_disappeared_root_cause(self):
+        reason = sync.close_reason("bandit|B103|.github/scripts/write-summary.py|999", [])
+        self.assertEqual(reason, "the root cause disappeared from the main-branch scan")
+
 
 if __name__ == "__main__":
     unittest.main()
