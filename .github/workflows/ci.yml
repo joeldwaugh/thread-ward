@@ -65,10 +65,12 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: thread-ward/pyproject.toml
+          cache-dependency-path: |
+            thread-ward/pyproject.toml
+            thread-ward/requirements.txt
 
       - name: Install Wardthread
-        run: python -m pip install -e "./thread-ward[test]"
+        run: .github/scripts/install-locked.sh
 
       - name: Install pinned OPA
         run: |
@@ -108,10 +110,12 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: thread-ward/pyproject.toml
+          cache-dependency-path: |
+            thread-ward/pyproject.toml
+            thread-ward/requirements.txt
 
       - name: Install Wardthread
-        run: python -m pip install -e "./thread-ward[test]"
+        run: .github/scripts/install-locked.sh
 
       - name: Install pinned OPA
         run: |
@@ -151,10 +155,12 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: thread-ward/pyproject.toml
+          cache-dependency-path: |
+            thread-ward/pyproject.toml
+            thread-ward/requirements.txt
 
       - name: Install Wardthread
-        run: python -m pip install -e "./thread-ward[test]"
+        run: .github/scripts/install-locked.sh
 
       - name: Install pinned OPA
         run: |
@@ -194,10 +200,12 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: thread-ward/pyproject.toml
+          cache-dependency-path: |
+            thread-ward/pyproject.toml
+            thread-ward/requirements.txt
 
       - name: Install Wardthread
-        run: python -m pip install -e "./thread-ward[test]"
+        run: .github/scripts/install-locked.sh
 
       - name: Install pinned OPA
         run: |

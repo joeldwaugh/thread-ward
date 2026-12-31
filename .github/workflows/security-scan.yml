@@ -224,7 +224,7 @@ jobs:
         with:
           scan-args: |-
             --lockfile
-            requirements.txt:ci-results/osv-scanner/requirements-resolved.txt
+            requirements.txt:thread-ward/requirements.txt
             --format
             json
             --output-file
@@ -237,7 +237,7 @@ jobs:
         with:
           scan-args: |-
             --lockfile
-            requirements.txt:ci-results/osv-scanner/requirements-resolved.txt
+            requirements.txt:thread-ward/requirements.txt
             --format
             sarif
             --output-file
