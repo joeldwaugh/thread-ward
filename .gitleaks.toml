@@ -1,0 +1,8 @@
+# Gitleaks configuration for thread-ward.
+# Rules stay enabled globally. This repository has no malicious fixture or
+# generated-bait paths.
+
+title = "thread-ward"
+
+[extend]
+useDefault = true
