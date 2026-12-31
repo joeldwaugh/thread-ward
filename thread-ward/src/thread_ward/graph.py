@@ -2,7 +2,7 @@
 
 GraphAdapter is the only seam the harness uses. InMemoryGraph reads the
 testbed's snapshot format. CyberKnowledgeGraphAdapter reads a
-joeldwaugh/Cyber-Knowledge-Graph export (atlas-jsonl/1) or one of its
+joeldwaugh/thread-chart export (atlas-jsonl/1) or one of its
 synthetic example files. Neither writes back to an upstream graph.
 """
 from __future__ import annotations
