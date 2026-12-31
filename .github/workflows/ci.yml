@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Install and run zizmor
-        uses: joeldwaugh/thread-architecture/.github/actions/zizmor@e82381a9e8ce9b89ac19dd565c23611de84051de
+        uses: joeldwaugh/thread-architecture/.github/actions/zizmor@2ea78a4b961487ff35a60f767b138790b6947148
         with:
           version: ${{ env.ZIZMOR_VERSION }}
           commit: ${{ env.COMMIT_SHA }}
@@ -281,7 +281,7 @@ jobs:
 
       - name: Write combined job summary
         id: summary
-        uses: joeldwaugh/thread-architecture/.github/actions/ci-summary@e82381a9e8ce9b89ac19dd565c23611de84051de
+        uses: joeldwaugh/thread-architecture/.github/actions/ci-summary@2ea78a4b961487ff35a60f767b138790b6947148
         with:
           commit: ${{ env.COMMIT_SHA }}
           run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
