@@ -64,7 +64,7 @@ These works are cited. Their texts and datasets are not redistributed here.
 | IETF RFC 9334, RFC 8693, RFC 8707, RFC 8785, RFC 7515 | IETF | IETF Trust Legal Provisions | Citations; RFC 8693 token exchange; RFC 7515 compact JWS; RFC 8785 names the digest canonicalization |
 | OAuth Actor Profile for Delegation; Transaction Tokens | IETF drafts | IETF Trust Legal Provisions | Nested `act` chains and per-request `txn` context in THREAD |
 | Keylime | Keylime project | Apache-2.0 | Cited as the planned TPM attestation verifier. This package ships a stub only and does not vendor Keylime |
-| Chartthread `atlas-jsonl/1` | joeldwaugh/Cyber-Knowledge-Graph | Same dual license as that repository | Graph export format consumed by `thread_ward.graph` |
+| Chartthread `atlas-jsonl/1` | joeldwaugh/thread-chart | Same dual license as that repository | Graph export format consumed by `thread_ward.graph` |
 
 ## Companion repositories
 
@@ -72,8 +72,8 @@ These works are cited. Their texts and datasets are not redistributed here.
 |---|---|---|
 | [thread-architecture](https://github.com/joeldwaugh/thread-architecture) | Architecture paper, THREAD specification, shared contracts, and source of this split at `db42646a17c45ff64c1f632ed30c704bcf888e41`. Formerly Agentic-AI-Control-Plane. | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 | [thread-proof](https://github.com/joeldwaugh/thread-proof) | Proofthread proofing framework and testbed; depends on this package | Apache-2.0 for code; CC BY-NC 4.0 for docs |
-| [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Chartthread graph; consumes signed `gateway_audit_ref` records | Apache-2.0 for code; CC BY-NC 4.0 for docs |
-| [Guardloom](https://github.com/joeldwaugh/Guardloom) | Guardloom SOC; consumes THREAD field names. Historical provenance pin `bdb4739` | See that repository |
+| [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/thread-chart) | Chartthread graph; consumes signed `gateway_audit_ref` records | Apache-2.0 for code; CC BY-NC 4.0 for docs |
+| [Guardloom](https://github.com/joeldwaugh/thread-loom) | Guardloom SOC; consumes THREAD field names. Historical provenance pin `bdb4739` | See that repository |
 
 ## Marks
 
