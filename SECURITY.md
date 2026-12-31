@@ -33,6 +33,6 @@ Published finding counts are valid only when they cite a GitHub Actions run
 URL for that commit. See [TESTING.md](TESTING.md) and
 [docs/security-scanning.md](docs/security-scanning.md).
 
-The architecture paper, THREAD specification, and shared contracts stay in
+The architecture paper, THREAD Run ID specification, and shared contracts stay in
 [thread-architecture](https://github.com/joeldwaugh/thread-architecture).
 Proofthread stays in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof).
