@@ -1,0 +1,64 @@
+# Checked-in scanner coverage map.
+# The language-coverage CI check fails when a detected language or package
+# manifest is missing from this file. Add the scanners, then add the entry.
+
+languages:
+  Python:
+    scanners: [codeql, semgrep, bandit]
+    manifests: [pyproject.toml]
+    notes: CodeQL language python. Semgrep p/python and p/owasp-top-ten. Bandit for Python AST.
+  GitHub Actions:
+    scanners: [codeql, semgrep, zizmor]
+    manifests: [.github/workflows]
+    notes: CodeQL language actions. Semgrep p/github-actions. zizmor lints workflows.
+  Open Policy Agent:
+    scanners: [opa]
+    manifests: []
+    notes: Out of CodeQL scope. Runtime and admission policies are covered by opa check and opa test.
+  Cedar:
+    scanners: [cedar-tests]
+    manifests: []
+    notes: Out of CodeQL scope. Cedar examples are covered by the differential policy tests.
+  Shell:
+    scanners: [zizmor]
+    manifests: []
+    notes: Production shell is limited to CI helpers.
+
+manifests:
+  pyproject.toml:
+    scanners: [osv-scanner, pip-audit, dependency-review]
+    notes: No hashed lockfile yet. CI resolves extras into a temporary freeze for OSV-Scanner and pip-audit.
+
+detect:
+  extensions:
+    .py: Python
+    .pyi: Python
+    .rego: Open Policy Agent
+    .cedar: Cedar
+    .cedarschema: Cedar
+    .sh: Shell
+    .bash: Shell
+    .rs: Rust
+    .go: Go
+    .js: JavaScript
+    .ts: TypeScript
+    .java: Java
+    .rb: Ruby
+  filenames:
+    Dockerfile: Dockerfile
+    docker-compose.yml: Docker Compose
+    Makefile: Makefile
+    pyproject.toml: Python
+    requirements.txt: Python
+    Cargo.toml: Rust
+    go.mod: Go
+    package.json: JavaScript
+  directories:
+    .github/workflows: GitHub Actions
+    .github/actions: GitHub Actions
+
+ignore_paths:
+  - security/fixtures/
+  - .git/
+  - .tools/
+  - ci-results/
