@@ -70,7 +70,7 @@ These works are cited. Their texts and datasets are not redistributed here.
 
 | Repository | Relationship | License |
 |---|---|---|
-| [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Architecture paper, THREAD specification, shared contracts, and source of this split at `db42646a17c45ff64c1f632ed30c704bcf888e41` | Apache-2.0 for code; CC BY-NC 4.0 for docs |
+| [thread-architecture](https://github.com/joeldwaugh/thread-architecture) | Architecture paper, THREAD specification, shared contracts, and source of this split at `db42646a17c45ff64c1f632ed30c704bcf888e41`. Formerly Agentic-AI-Control-Plane. | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 | [thread-proof](https://github.com/joeldwaugh/thread-proof) | Proofthread proofing framework and testbed; depends on this package | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 | [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Chartthread graph; consumes signed `gateway_audit_ref` records | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 | [Guardloom](https://github.com/joeldwaugh/Guardloom) | Guardloom SOC; consumes THREAD field names. Historical provenance pin `bdb4739` | See that repository |

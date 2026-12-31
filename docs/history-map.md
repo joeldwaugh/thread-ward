@@ -6,7 +6,7 @@ This file records how `joeldwaugh/thread-ward` history was split from Control Pl
 
 | Field | Value |
 |---|---|
-| Source repository | `https://github.com/joeldwaugh/Agentic-AI-Control-Plane` |
+| Source repository | `https://github.com/joeldwaugh/Agentic-AI-Control-Plane` (now `https://github.com/joeldwaugh/thread-architecture`) |
 | Source branch | `main` |
 | Source commit | `db42646a17c45ff64c1f632ed30c704bcf888e41` |
 | Source commit subject | Move Proofthread out of the Control Plane and keep required checks. (#65) |
@@ -18,6 +18,7 @@ The clone used for the split was:
 
 ```sh
 git clone --no-local --single-branch --branch main https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git cp-github
+# The source repository is now https://github.com/joeldwaugh/thread-architecture. The old URL redirects.
 ```
 
 That clone contained 25 commits, all on `main`, and `HEAD` was `db42646a17c45ff64c1f632ed30c704bcf888e41`.
