@@ -29,16 +29,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pinned zizmor
-        run: .github/scripts/install-zizmor.sh "$GITHUB_WORKSPACE/.tools"
-        env:
-          ZIZMOR_VERSION: ${{ env.ZIZMOR_VERSION }}
-
-      - name: Lint workflows offline
-        run: .github/scripts/run-zizmor.sh
-        env:
-          ZIZMOR: ${{ github.workspace }}/.tools/zizmor
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/zizmor
+      - name: Install and run zizmor
+        uses: joeldwaugh/thread-architecture/.github/actions/zizmor@2ea78a4b961487ff35a60f767b138790b6947148
+        with:
+          version: ${{ env.ZIZMOR_VERSION }}
+          commit: ${{ env.COMMIT_SHA }}
 
       - name: Upload zizmor results
         if: always()
@@ -286,31 +281,24 @@ jobs:
 
       - name: Write combined job summary
         id: summary
-        env:
-          ZIZMOR_RESULT: ${{ needs.zizmor.result }}
-          OPA_RUNTIME_RESULT: ${{ needs.opa-runtime.result }}
-          OPA_ADMISSION_RESULT: ${{ needs.opa-admission.result }}
-          PYTEST_RESULT: ${{ needs.pytest.result }}
-          PEP_BOTH_RESULT: ${{ needs.pep-both.result }}
-          IMPORT_SMOKE_RESULT: ${{ needs.import-smoke.result }}
-        run: |
-          python3 .github/scripts/write-combined-summary.py \
-            --commit "$COMMIT_SHA" \
-            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            --artifacts-dir artifacts \
-            --out ci-results/ci-summary/summary.md \
-            --suite "zizmor" zizmor-results \
-            --suite "OPA runtime" opa-runtime-results \
-            --suite "OPA admission" opa-admission-results \
-            --suite "pytest" pytest-results \
-            --suite "PEP both gates" pep-both-results \
-            --suite "import smoke" import-smoke-results \
-            --job-result "zizmor" "$ZIZMOR_RESULT" \
-            --job-result "OPA runtime" "$OPA_RUNTIME_RESULT" \
-            --job-result "OPA admission" "$OPA_ADMISSION_RESULT" \
-            --job-result "pytest" "$PYTEST_RESULT" \
-            --job-result "PEP both gates" "$PEP_BOTH_RESULT" \
-            --job-result "import smoke" "$IMPORT_SMOKE_RESULT"
+        uses: joeldwaugh/thread-architecture/.github/actions/ci-summary@2ea78a4b961487ff35a60f767b138790b6947148
+        with:
+          commit: ${{ env.COMMIT_SHA }}
+          run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          suites: |
+            zizmor|zizmor-results
+            OPA runtime|opa-runtime-results
+            OPA admission|opa-admission-results
+            pytest|pytest-results
+            PEP both gates|pep-both-results
+            import smoke|import-smoke-results
+          job-results: |
+            zizmor|${{ needs.zizmor.result }}
+            OPA runtime|${{ needs.opa-runtime.result }}
+            OPA admission|${{ needs.opa-admission.result }}
+            pytest|${{ needs.pytest.result }}
+            PEP both gates|${{ needs.pep-both.result }}
+            import smoke|${{ needs.import-smoke.result }}
 
       - name: Upload combined summary
         if: always()
