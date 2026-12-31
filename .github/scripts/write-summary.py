@@ -5,9 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
-import xml.etree.ElementTree as ET
 from pathlib import Path
+
+_TESTSUITE_RE = re.compile(r"<testsuite\b([^>]*)/?>")
+_ATTR_RE = re.compile(r'\b(tests|failures|errors|skipped)="(\d+)"')
 
 
 def opa_counts(path: Path) -> dict:
@@ -37,16 +40,17 @@ def opa_counts(path: Path) -> dict:
 
 
 def pytest_counts(path: Path) -> dict:
-    root = ET.parse(path).getroot()
-    suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
-    if root.tag == "testsuites" and not suites:
-        suites = [root]
+    # Parse pytest JUnit attributes without an XML parser. The file is produced
+    # by this repository's own CI job.
+    text = path.read_text(encoding="utf-8")
+    suites = _TESTSUITE_RE.findall(text)
     tests = failures = errors = skipped = 0
-    for suite in suites:
-        tests += int(suite.attrib.get("tests", 0))
-        failures += int(suite.attrib.get("failures", 0))
-        errors += int(suite.attrib.get("errors", 0))
-        skipped += int(suite.attrib.get("skipped", 0))
+    for attrs in suites:
+        values = {key: int(value) for key, value in _ATTR_RE.findall(attrs)}
+        tests += values.get("tests", 0)
+        failures += values.get("failures", 0)
+        errors += values.get("errors", 0)
+        skipped += values.get("skipped", 0)
     passed = tests - failures - errors - skipped
     return {
         "total": tests,

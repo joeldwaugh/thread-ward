@@ -60,11 +60,23 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Wardthread
-        uses: $/.github/actions/setup-ward
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
+          cache: pip
+          cache-dependency-path: thread-ward/pyproject.toml
+
+      - name: Install Wardthread
+        run: python -m pip install -e "./thread-ward[test]"
+
+      - name: Install pinned OPA
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.tools"
+          .github/scripts/install-opa.sh "$GITHUB_WORKSPACE/.tools"
+          "$GITHUB_WORKSPACE/.tools/opa" version
+        env:
+          OPA_VERSION: ${{ env.OPA_VERSION }}
 
       - name: Run OPA runtime tests
         run: .github/scripts/run-opa-suite.sh runtime
@@ -91,11 +103,23 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Wardthread
-        uses: $/.github/actions/setup-ward
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
+          cache: pip
+          cache-dependency-path: thread-ward/pyproject.toml
+
+      - name: Install Wardthread
+        run: python -m pip install -e "./thread-ward[test]"
+
+      - name: Install pinned OPA
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.tools"
+          .github/scripts/install-opa.sh "$GITHUB_WORKSPACE/.tools"
+          "$GITHUB_WORKSPACE/.tools/opa" version
+        env:
+          OPA_VERSION: ${{ env.OPA_VERSION }}
 
       - name: Run OPA admission tests
         run: .github/scripts/run-opa-suite.sh admission
@@ -122,11 +146,23 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Wardthread
-        uses: $/.github/actions/setup-ward
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
+          cache: pip
+          cache-dependency-path: thread-ward/pyproject.toml
+
+      - name: Install Wardthread
+        run: python -m pip install -e "./thread-ward[test]"
+
+      - name: Install pinned OPA
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.tools"
+          .github/scripts/install-opa.sh "$GITHUB_WORKSPACE/.tools"
+          "$GITHUB_WORKSPACE/.tools/opa" version
+        env:
+          OPA_VERSION: ${{ env.OPA_VERSION }}
 
       - name: Run pytest
         run: .github/scripts/run-ward-pytest.sh
@@ -153,11 +189,23 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Wardthread
-        uses: $/.github/actions/setup-ward
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
+          cache: pip
+          cache-dependency-path: thread-ward/pyproject.toml
+
+      - name: Install Wardthread
+        run: python -m pip install -e "./thread-ward[test]"
+
+      - name: Install pinned OPA
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.tools"
+          .github/scripts/install-opa.sh "$GITHUB_WORKSPACE/.tools"
+          "$GITHUB_WORKSPACE/.tools/opa" version
+        env:
+          OPA_VERSION: ${{ env.OPA_VERSION }}
 
       - name: Run gate with both engines
         run: .github/scripts/run-ward-pep-both.sh
