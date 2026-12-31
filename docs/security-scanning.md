@@ -44,8 +44,9 @@ Telegram tokens.
 | OpenSSF Scorecard | Supply-chain posture | Never; SARIF only |
 
 Python dependencies are version ranges in `thread-ward/pyproject.toml`.
-There is no hashed lockfile. CI resolves the extras into a temporary freeze
-file for OSV-Scanner and pip-audit.
+`thread-ward/requirements.txt` is the hashed lockfile for all supported extras.
+CI installs it with `pip --require-hashes`. OSV-Scanner reads the lockfile.
+pip-audit reads pins exported from the lockfile.
 
 ## Language coverage guard
 
