@@ -20,4 +20,4 @@ cd thread-ward
 pytest
 ```
 
-The architecture paper and Proofthread suites stay in their own repositories: [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) and [thread-proof](https://github.com/joeldwaugh/thread-proof).
+The architecture paper and Proofthread suites stay in their own repositories: [thread-architecture](https://github.com/joeldwaugh/thread-architecture) and [thread-proof](https://github.com/joeldwaugh/thread-proof).

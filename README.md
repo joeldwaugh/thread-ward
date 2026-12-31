@@ -8,7 +8,7 @@ Wardthread is the Agentic AI Control Plane runtime: THREAD identity, the tool ga
 
 **Licence:** Dual-licensed. Prose, specifications, and documentation are under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Code, policies, JSON schemas, scripts, and tests are under Apache License 2.0. See [LICENSE](LICENSE).
 
-This repository was split from [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) at commit `db42646a17c45ff64c1f632ed30c704bcf888e41`. That repository remains the home of the architecture paper, the THREAD specification, and the shared THREAD contracts. Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification.
+This repository was split from Agentic-AI-Control-Plane (now [thread-architecture](https://github.com/joeldwaugh/thread-architecture)) at commit `db42646a17c45ff64c1f632ed30c704bcf888e41`. That repository remains the home of the architecture paper, the THREAD specification, and the shared THREAD contracts. Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification.
 
 **THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. The Wardthread distribution is `thread-ward` and the import package is `thread_ward`. Compatibility aliases `proofing.<module>` and `thread_proof.<module>` ship only in the Proofthread distribution.
 
@@ -24,7 +24,7 @@ This repository was split from [Agentic-AI-Control-Plane](https://github.com/joe
 | [NOTICE.md](NOTICE.md) | Short third-party credit list |
 | [SECURITY.md](SECURITY.md) | Private vulnerability reporting and scanning summary |
 
-The Control Plane architecture paper, THREAD specification, Chartthread audit-ref contract, and canonical `contracts/` schemas remain in [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). Proofthread consumes this package.
+The Control Plane architecture paper, THREAD specification, Chartthread audit-ref contract, and canonical `contracts/` schemas remain in [thread-architecture](https://github.com/joeldwaugh/thread-architecture). Proofthread consumes this package.
 
 ## Install
 
