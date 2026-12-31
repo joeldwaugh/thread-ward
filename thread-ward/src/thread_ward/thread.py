@@ -231,7 +231,7 @@ def correlate_saas(*, conversation_id: str = "", plan_id: str = "",
                    tool: str = "", observed_at: str = "",
                    store: WorkflowStore | None = None,
                    principal: str = "saas") -> dict:
-    """Assign a workflow ID to a SaaS-hosted event (Holdthread 4.7).
+    """Assign a workflow ID to a SaaS-hosted event (THREAD Architecture 4.7).
 
     Quality is `bound` when a trusted token copy exists, `shared_id` when a
     platform identifier is reused, and `inferred` when the join is heuristic.
